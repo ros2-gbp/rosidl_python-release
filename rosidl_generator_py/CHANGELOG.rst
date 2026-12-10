@@ -2,53 +2,24 @@
 Changelog for package rosidl_generator_py
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.28.2 (2026-12-09)
+0.27.3 (2026-12-10)
 -------------------
-* Support wchar fields (`#285 <https://github.com/ros2/rosidl_python/issues/285>`_)
+* Support `wchar` fields (backport `#285 <https://github.com/ros2/rosidl_python/issues/285>`_) (`#287 <https://github.com/ros2/rosidl_python/issues/287>`_)
   The conversion functions had no wchar case: a scalar hit assert(false) at
   runtime, and arrays and sequences did not compile. Field checks also
   asserted False for any wchar value.
   A wchar is a str of length one. Characters that do not fit in 16 bits are
   rejected.
-* Generate the test interfaces into their own Python package (`#282 <https://github.com/ros2/rosidl_python/issues/282>`_)
-  The test interfaces were generated with the project name, so they ended
-  up in a Python package called rosidl_generator_py that hid the real
-  rosidl_generator_py package while the tests ran.  Because of that,
-  test_convert_round_trip had to reimplement import_type_support()
-  instead of using __import_type_support_\_().
-  Generate the test interfaces from a CMake subdirectory with its own
-  project(), so that they end up in a package called
-  rosidl_generator_py_test_msgs.  This lets
-  test_convert_round_trip use __import_type_support_\_() the same way
-  rclpy does.
-  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-* Skip redundant checks when assigning bytes to uint8[] fields (`#273 <https://github.com/ros2/rosidl_python/issues/273>`_)
+  The test interfaces of this branch are generated into a package named
+  rosidl_generator_py, which hides the generator's own module and prevents
+  a round trip test. The test checks the generated conversions instead.
+  (cherry picked from commit 84052827589e61f43809e075a21b41394c2db72d)
+* Skip redundant checks when assigning bytes to uint8[] fields (`#273 <https://github.com/ros2/rosidl_python/issues/273>`_) (`#280 <https://github.com/ros2/rosidl_python/issues/280>`_)
   Every element of a bytes or bytearray is already an int in 0-255, so the per-element field checks can never fail. They just loop over the whole payload, which takes ~180 ms for a 6 MB PointCloud2 when ROS_PYTHON_CHECK_FIELDS=1. Convert it straight to array.array('B') instead. Behaviour is unchanged.
   Fixes `#156 <https://github.com/ros2/rosidl_python/issues/156>`_.
-* Fix linter coverage of bin/rosidl_generator_py (`#279 <https://github.com/ros2/rosidl_python/issues/279>`_)
-  Because this file doesn't have a `.py` extension, it needs to be
-  explicitly added to the linter command line arguments.
-  Also fix the linter violations so the tests pass.
-  Assisted-by: Gemini 4 Argon <gemini@google.com>
-* Stop using deprecated SourceFileLoader.load_module (`#278 <https://github.com/ros2/rosidl_python/issues/278>`_)
-  The SourceFileLoader.load_module function was deprecated in Python 3.6
-  and was removed in Python 3.15.
-  Assisted-by: Gemini 3.8 Flash <gemini@google.com>
-* Contributors: Chris Lalancette, Michael Carroll, Nishant-ZFYII, Scott K Logan
-
-0.28.1 (2026-11-03)
--------------------
-* Remove custom ament_cppcheck usage. (`#274 <https://github.com/ros2/rosidl_python/issues/274>`_)
-* Use rosidl_find_package_idl() to find .idl file paths (`#268 <https://github.com/ros2/rosidl_python/issues/268>`_)
-* Remove set support (`#271 <https://github.com/ros2/rosidl_python/issues/271>`_)
-* Fix test library dirs for single config generators (`#270 <https://github.com/ros2/rosidl_python/issues/270>`_)
-* Use the SPDX identifier Apache-2.0 in package.xml license tags (`#267 <https://github.com/ros2/rosidl_python/issues/267>`_)
-* feat: Cache internal string 3x speedup (`#265 <https://github.com/ros2/rosidl_python/issues/265>`_)
-* Skip redundant find_package(Python3) in generator extensions (`#266 <https://github.com/ros2/rosidl_python/issues/266>`_)
-* Contributors: Chris Lalancette, Janosch Machowinski, Michael Carlstrom, Michael Carroll, Nathan Wiebe Neufeldt
-
-0.28.0 (2026-05-05)
--------------------
+  (cherry picked from commit e883f5714bfce7af2b77c7d4982cb6ddd11d6a34)
+  Co-authored-by: Nishant-ZFYII <nishantpushparaju@gmail.com>
+* Contributors: Michael Carroll, mergify[bot]
 
 0.27.2 (2026-04-14)
 -------------------
