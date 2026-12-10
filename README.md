@@ -1,3 +1,26 @@
+## rosidl_python (lyrical) - 0.27.3-1
+
+The packages in the `rosidl_python` repository were released into the `lyrical` distro by running `/usr/bin/bloom-release -y --rosdistro lyrical rosidl_python --override-release-repository-push-url https://github.com/ros2-gbp/rosidl_python-release.git` on `Thu, 10 Dec 2026 15:11:47 -0000`
+
+The `rosidl_generator_py` package was released.
+
+Version of package(s) in repository `rosidl_python`:
+
+- upstream repository: https://github.com/ros2/rosidl_python.git
+- release repository: https://github.com/ros2-gbp/rosidl_python-release.git
+- rosdistro version: `0.27.2-3`
+- old version: `0.27.2-3`
+- new version: `0.27.3-1`
+
+Versions of tools used:
+
+- bloom version: `0.14.4`
+- catkin_pkg version: `1.1.1`
+- rosdep version: `0.27.0`
+- rosdistro version: `1.1.0`
+- vcstools version: `0.1.42`
+
+
 ## rosidl_python (rolling) - 0.28.2-1
 
 The packages in the `rosidl_python` repository were released into the `rolling` distro by running `/usr/bin/bloom-release --non-interactive --no-web --ros-distro rolling rosidl_python --override-release-repository-push-url https://github.com/ros2-gbp/rosidl_python-release.git` on `Thu, 10 Dec 2026 02:49:43 -0000`
